@@ -1,10 +1,8 @@
 # Plugins
 
-Live state lives in `~/.claude/plugins/installed_plugins.json`; this file is the install playbook.
+Live state: `~/.claude/plugins/installed_plugins.json`. This file is the install playbook.
 
-> Install ≠ enable. Enable only what you actively use. The tracked `claude/settings.json` `enabledPlugins` holds `obsidian@obsidian-skills`, `qmd@qmd` and the m-claude set; `playwright@claude-plugins-official` is enabled only in the live `~/.claude/settings.json`. After enabling in a running session: `/reload-plugins`.
->
-> The personal framework (skills, research agents, `init` command, CLAUDE.md templates, worktree-flow) lives in its own repo and marketplace — see §`m-claude` marketplace below. dotfiles carries no Claude Code plugin. Output-styles are plain dotfiles content (`claude/output-styles/`, symlinked into `~/.claude/output-styles`) — see [SETUP.md](SETUP.md) §2.
+Install ≠ enable. The enabled set is `enabledPlugins` in `claude/settings.json` (`playwright@claude-plugins-official` is enabled only in the live `~/.claude/settings.json`); after enabling in a running session run `/reload-plugins`. Output styles are plain dotfiles content (`claude/output-styles/`, symlinked into `~/.claude/output-styles`), not a plugin — see [SETUP.md](SETUP.md) §2.
 
 ## Marketplaces
 
@@ -15,24 +13,23 @@ claude plugin marketplace add tobi/qmd
 claude plugin marketplace add mishachepi/m-claude
 ```
 
-All four are GitHub sources, so all four are declared in the tracked `settings.json` (`extraKnownMarketplaces`) — `marketplace add` is idempotent and the declarations travel with the repo, no per-machine re-registration step.
+All four are GitHub sources and are declared in `settings.json` (`extraKnownMarketplaces`), so `marketplace add` is idempotent and nothing needs registering per machine.
 
 ## `m-claude` marketplace (`m-claude-plugins`)
 
-Marketplace `m-claude-plugins` is a GitHub source: `mishachepi/m-claude` (public), its own repo, own marketplace, own versioning per plugin (one skill = one plugin). The plugin list, what each does and the install commands live in its [README](https://github.com/mishachepi/m-claude#plugins) — not duplicated here; the enabled set on this machine is `enabledPlugins` in `claude/settings.json`. Dev checkout for editing stays at `~/SNV/m-claude` (own git remote, independent of dotfiles).
+`mishachepi/m-claude` is the personal framework: one skill = one plugin, versioned per plugin. The plugin list and install commands are in its [README](https://github.com/mishachepi/m-claude#plugins); the set enabled here is in `claude/settings.json`. The dev checkout is `~/SNV/m-claude`.
 
 ```bash
-claude plugin marketplace add mishachepi/m-claude
-claude plugin install learn@m-claude-plugins       # …one line per plugin, see the m-claude README
-claude plugin install arc@m-claude-plugins         # Arc browser MCP — macOS only, not on SteamOS
+claude plugin install learn@m-claude-plugins     # one line per plugin, see the README
+claude plugin install arc@m-claude-plugins       # macOS only
 ```
 
-> **Refresh after editing the framework.** Edits in `~/SNV/m-claude` need `git commit && git push` before the marketplace can see them — GitHub source, not live-read like a `directory` source. Then pull the marketplace metadata and force a re-copy of the cached plugin content (`install` on an already-installed plugin, or a no-op `plugin update`, won't pick up unversioned content edits):
-> ```bash
-> claude plugin marketplace update m-claude-plugins
-> claude plugin uninstall <plugin>@m-claude-plugins && claude plugin install <plugin>@m-claude-plugins
-> ```
-> Then `/reload-plugins` in any running session. (Bumping `version` in the plugin's `.claude-plugin/plugin.json` **and** the marketplace entry makes `claude plugin update <plugin>@m-claude-plugins` pick it up without the uninstall/install dance.)
+Edits in the dev checkout reach other machines only after `git push` **and** a version bump in the plugin's `plugin.json` and its marketplace entry. Then:
+
+```bash
+claude plugin marketplace update m-claude-plugins
+claude plugin update <plugin>@m-claude-plugins
+```
 
 ## User scope
 
