@@ -48,7 +48,7 @@ create_symlink "$DOTFILES/gitconfig" "$HOME/.gitconfig"
 create_symlink "$DOTFILES/nvim" "$HOME/.config/nvim"
 create_symlink "$DOTFILES/ghostty" "$HOME/.config/ghostty"
 create_symlink "$DOTFILES/ghostty/config" "$HOME/.var/app/com.mitchellh.ghostty/config/ghostty/config.ghostty"
-create_symlink "$DOTFILES/xremap/config.yml" "$HOME/.config/xremap/config.yml"
+create_symlink "$DOTFILES/steamos/xremap.yml" "$HOME/.config/xremap/config.yml"
 
 # 3. Input group (needed for xremap to see all keyboards)
 echo ""

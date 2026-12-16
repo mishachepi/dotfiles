@@ -14,8 +14,6 @@ prepend_keymap = [
         shell 'printf "Mode Bits: "; read ans; chmod $ans "$@"' --block --confirm
     """, desc = "chmod" },
 
-    { on = [ "g", "p" ],       run = "cd ~/projects",   desc = "Goto pr" },
-    { on = [ "g", "w" ],       run = "cd ~/WGG",   desc = "Goto wgg" },
     { on = [ "g", "s" ],       run = "cd ~/SNV",   desc = "Goto snv" },
     { on = [ "g", "m" ],       run = "cd ~/MCH",   desc = "Goto mch" },
 ]

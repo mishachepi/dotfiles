@@ -8,3 +8,6 @@ scion/
 
 # Rex writes its own backup next to init.lua
 rex/.init.lua.backup
+
+# yazi plugins: installed by `ya pkg install` from yazi/package.toml
+yazi/plugins/

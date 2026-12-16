@@ -92,6 +92,9 @@ ln -sf $HOME/dotfiles/yazi $HOME/.config/
 ln -sf $HOME/dotfiles/zsh/zshrc $HOME/.zshrc
 ln -sf $HOME/dotfiles/ghostty $HOME/.config/
 ln -sf $HOME/dotfiles/gitconfig $HOME/.gitconfig
+mkdir -p $HOME/.ssh
+ln -sf $HOME/dotfiles/ssh/config $HOME/.ssh/config
+ln -sfn $HOME/dotfiles/ssh/config.d $HOME/.ssh/config.d
 bash $HOME/dotfiles/agents/link.sh
 
 # 5. Machine-local env (not tracked in git): VAULT_HOME, work aliases, extra PATH
