@@ -6,7 +6,7 @@ Minimalism, Universatility, Understandability, Secutiry -> It is what I want to 
 - nvim plugins (sometimes need to check and update it)
 - scripts/ folder with useful scripts
 - Desktop navigation via Karabiner hotkeys
-- AI tools: [agents](agents/SETUP.md), [Obsidian](obsidian/SETUP.md), [Junior](https://github.com/mishachepi/junior)
+- AI tools: [agents](agents/SETUP.md), [Junior](https://github.com/mishachepi/junior)
 - Other
 
 ### Setup:
@@ -42,7 +42,7 @@ File manager with git status, preview, fzf integration
 #### Agents
 Claude Code, Codex, pi. See [agents/SETUP.md](agents/SETUP.md)
 #### Obsidian
-PKM — app configs, vault tools, QMD indexing. See [obsidian/SETUP.md](obsidian/SETUP.md)
+Vault setup lives in the vault: `<vault>/_claude/` (link it with `cd <vault> && ln -s _claude .claude`), host crons in `<vault>/_claude/host-setup.md`.
 
 ### MacOS specifics
 - use homebrew

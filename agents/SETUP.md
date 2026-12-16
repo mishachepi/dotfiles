@@ -21,6 +21,8 @@ bash ~/dotfiles/agents/link.sh
 
 Plugins: [claude/PLUGINS.md](claude/PLUGINS.md)
 
+Obsidian vault: `cd <vault> && ln -s _claude .claude`; host crons — `<vault>/_claude/host-setup.md`.
+
 ## Notes
 
 - `settings.json` is copied, not linked — Claude rewrites it. Sync by hand with `cp`; when copying back, drop the `sciontool` and `tgch` hook entries (machine state).
