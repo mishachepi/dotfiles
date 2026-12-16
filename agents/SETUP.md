@@ -3,7 +3,7 @@
 Claude Code, Codex, pi.
 
 - `AGENTS.md` — global instructions for all three
-- `skills/` — my skills
+- `skills/` — my skills; rarely used ones set `disable-model-invocation: true` (no context cost, call with `/name`)
 - `claude/` — Claude settings, statusline, hooks, output styles
 - `link.sh` — symlinks everything into place
 
