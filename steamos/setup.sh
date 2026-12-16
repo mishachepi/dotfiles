@@ -47,6 +47,7 @@ create_symlink "$DOTFILES/tmux/tmux.conf" "$HOME/.tmux.conf"
 create_symlink "$DOTFILES/gitconfig" "$HOME/.gitconfig"
 create_symlink "$DOTFILES/nvim" "$HOME/.config/nvim"
 create_symlink "$DOTFILES/ghostty" "$HOME/.config/ghostty"
+create_symlink "$DOTFILES/rex" "$HOME/.config/rex"
 create_symlink "$DOTFILES/ghostty/config" "$HOME/.var/app/com.mitchellh.ghostty/config/ghostty/config.ghostty"
 create_symlink "$DOTFILES/steamos/xremap.yml" "$HOME/.config/xremap/config.yml"
 

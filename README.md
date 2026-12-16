@@ -91,6 +91,7 @@ ln -sf $HOME/dotfiles/nvim $HOME/.config/
 ln -sf $HOME/dotfiles/yazi $HOME/.config/
 ln -sf $HOME/dotfiles/zsh/zshrc $HOME/.zshrc
 ln -sf $HOME/dotfiles/ghostty $HOME/.config/
+ln -sfn $HOME/dotfiles/rex $HOME/.config/rex
 ln -sf $HOME/dotfiles/gitconfig $HOME/.gitconfig
 mkdir -p $HOME/.ssh
 ln -sf $HOME/dotfiles/ssh/config $HOME/.ssh/config
