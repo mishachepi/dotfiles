@@ -53,6 +53,18 @@ awslogin() {
   aws sts get-caller-identity
 }
 
+# claude with per-session kits (plugins from agents/kits): cck godot sigame [-- claude args]
+cck() {
+  local kits="$HOME/dotfiles/agents/kits"; local -a flags
+  while (( $# )) && [[ $1 != -* ]]; do
+    [[ -d $kits/$1 ]] || { echo "cck: no kit '$1' (have: $(ls $kits | tr '\n' ' '))" >&2; return 1; }
+    flags+=(--plugin-dir "$kits/$1"); shift
+  done
+  [[ $1 == -- ]] && shift
+  claude "${flags[@]}" "$@"
+}
+(( $+functions[compdef] )) && { _cck() { _values -w kit ${(f)"$(ls $HOME/dotfiles/agents/kits)"} }; compdef _cck cck; }
+
 [ -f "$HOME/.local_env.zsh" ] && source "$HOME/.local_env.zsh"
 
 # ai-local — oMLX env + shortcuts (secret OMLX_API_KEY comes from ~/.local_env.zsh above)

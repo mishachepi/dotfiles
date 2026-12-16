@@ -5,6 +5,7 @@ Claude Code, Codex, pi.
 - `AGENTS.md` — global instructions for all three
 - `skills/` — my skills
 - `claude/` — Claude settings, statusline, hooks, output styles
+- `kits/` — Claude plugins loaded per session, not globally
 - `link.sh` — symlinks everything into place
 
 ## Install
@@ -20,6 +21,17 @@ bash ~/dotfiles/agents/link.sh
 ```
 
 Plugins: [claude/PLUGINS.md](claude/PLUGINS.md)
+
+## Kits
+
+Project-only MCP servers and skills live in `kits/<name>/` as plugins, so they cost no context until needed:
+
+```bash
+cck godot sigame            # = claude --plugin-dir agents/kits/godot --plugin-dir agents/kits/sigame
+cck davinci -- --resume     # claude flags after --
+```
+
+A kit is `.claude-plugin/plugin.json` plus `.mcp.json` and/or `skills/`. Use `${HOME}` and `${CLAUDE_PLUGIN_ROOT}` instead of absolute paths. Kits: `godot`, `davinci`, `comfy` (MCP), `sigame` (skills).
 
 Obsidian vault: `cd <vault> && ln -s _claude .claude`; host crons — `<vault>/_claude/host-setup.md`.
 
