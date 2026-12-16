@@ -12,8 +12,9 @@
 ### Base
 - ghostty
 - obsidian
-- arcbrowser
-- keepassxc
+- zen
+- chrome
+- bitwarden
 - visual-studio-code
 - colima
 
@@ -31,10 +32,10 @@
 
 ### AI
 - ClaudeCode
-- Antigravity
 - Codex
 - pi
 - [junior](https://github.com/mishachepi/junior)
+- [zenctl](https://github.com/mishachepi/zen-cli) — Zen browser CLI (`zen-browser` plugin)
 
 ## Install
 ```bash
@@ -53,7 +54,7 @@ brew install htop
 brew install ffmpeg
 
 ### full desktop
-brew install --cask arc
+brew install --cask zen
 brew install --cask obsidian
 brew install --cask amethyst
 brew install --cask raycast

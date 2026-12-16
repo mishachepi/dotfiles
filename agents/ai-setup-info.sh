@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# AI setup audit — Claude Code, Codex, Gemini CLI.
+# AI setup audit — Claude Code, Codex, pi.
 # Read-only. Outputs Markdown.
 #
 # Audits the operator's home ($HOME by default). Run from a scion agent
@@ -68,7 +68,7 @@ KV "Home audited" "\`$HOME\`"
 
 # ---------- CLI tools present ----------
 H2 "CLI tools"
-for cmd in claude codex agy junior; do
+for cmd in claude codex pi junior; do
   if command -v "$cmd" >/dev/null 2>&1; then
     KV "$cmd" "$(command -v "$cmd")"
   else

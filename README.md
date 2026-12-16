@@ -6,7 +6,7 @@ Minimalism, Universatility, Understandability, Secutiry -> It is what I want to 
 - nvim plugins (sometimes need to check and update it)
 - scripts/ folder with useful scripts
 - Desktop navigation via Karabiner hotkeys
-- AI tools: [Claude Code](claude/SETUP.md), [Obsidian](obsidian/SETUP.md), [Junior](https://github.com/mishachepi/junior)
+- AI tools: [agents](agents/SETUP.md), [Junior](https://github.com/mishachepi/junior)
 - Other
 
 ### Setup:
@@ -39,10 +39,10 @@ Terminal
 File manager with git status, preview, fzf integration
 
 ### AI Tools
-#### Claude Code
-AI CLI — plugins, hooks, statusline. See [claude/SETUP.md](claude/SETUP.md)
+#### Agents
+Claude Code, Codex, pi. See [agents/SETUP.md](agents/SETUP.md)
 #### Obsidian
-PKM — app configs, vault tools, QMD indexing. See [obsidian/SETUP.md](obsidian/SETUP.md)
+Vault setup lives in the vault: `<vault>/_claude/` (link it with `cd <vault> && ln -s _claude .claude`), host crons in `<vault>/_claude/host-setup.md`.
 
 ### MacOS specifics
 - use homebrew
@@ -91,7 +91,12 @@ ln -sf $HOME/dotfiles/nvim $HOME/.config/
 ln -sf $HOME/dotfiles/yazi $HOME/.config/
 ln -sf $HOME/dotfiles/zsh/zshrc $HOME/.zshrc
 ln -sf $HOME/dotfiles/ghostty $HOME/.config/
+ln -sfn $HOME/dotfiles/rex $HOME/.config/rex
 ln -sf $HOME/dotfiles/gitconfig $HOME/.gitconfig
+mkdir -p $HOME/.ssh
+ln -sf $HOME/dotfiles/ssh/config $HOME/.ssh/config
+ln -sfn $HOME/dotfiles/ssh/config.d $HOME/.ssh/config.d
+bash $HOME/dotfiles/agents/link.sh
 
 # 5. Machine-local env (not tracked in git): VAULT_HOME, work aliases, extra PATH
 touch $HOME/.local_env.zsh
@@ -109,13 +114,12 @@ git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm
 #############
 
 # 9. Claude Code, Obsidian and uv if not installed
-curl -fsSL https://claude.ai/install.sh | bash   # Claude Code, native installer (see claude/SETUP.md)
+curl -fsSL https://claude.ai/install.sh | bash   # Claude Code, native installer (see agents/SETUP.md)
 brew install --cask obsidian
 brew install oven-sh/bun/bun uv  # dependencies for QMD scripts
-uv tool install "junior @ git+https://github.com/mishachepi/junior.git"  # runbook runner
+uv tool install "junior @ git+https://github.com/mishachepi/junior.git"
 
-# 10. Run Claude Code setup (plugins, hooks, agents)
-#     Follow instructions in claude/SETUP.md and obsidian/SETUP.md
+# 10. see agents/SETUP.md
 cd $HOME/dotfiles && claude
 ```
 

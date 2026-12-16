@@ -10,7 +10,6 @@ This is a personal Neovim configuration built using Lazy.nvim package manager. T
 - `init.lua` - Entry point that loads core configuration and Lazy.nvim
 - `lua/mch/core/` - Core Neovim configuration (options, keymaps, filetypes)
 - `lua/mch/plugins/` - Active plugin configurations
-- `lua/mch/plugins-disabled/` - Disabled plugin configurations (archived)
 - `lua/mch/lazy.lua` - Lazy.nvim setup and plugin imports
 - `lazy-lock.json` - Locked plugin versions
 
@@ -82,7 +81,6 @@ Notable active plugins in the current setup:
 ### Plugin Management
 - Use `:Lazy` to manage plugins
 - Plugins are auto-updated via Lazy checker
-- Disabled plugins are moved to `plugins-disabled/` directory
 
 ### Adding New Plugins
 1. Create new `.lua` file in `lua/mch/plugins/`
@@ -104,7 +102,6 @@ This configuration doesn't include test runners - testing depends on project-spe
 
 ## File Organization Notes
 - Active configurations in `lua/mch/plugins/`
-- Archived/disabled configurations in `lua/mch/plugins-disabled/`
 - Core vim settings separated from plugin configurations
 - Russian language support built into core options
 - Using neo-tree instead of nvim-tree for file exploration
