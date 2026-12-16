@@ -51,7 +51,7 @@ return {
 		end
 
 		local logo = [[
-  🌲   🌳
+  🌲🌳
 ]]
 
 		return {

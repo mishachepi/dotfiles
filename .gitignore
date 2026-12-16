@@ -5,3 +5,6 @@ uv.lock
 
 # scion host config — kept in a private repo, never here
 scion/
+
+# Rex writes its own backup next to init.lua
+rex/.init.lua.backup
