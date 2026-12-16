@@ -1,4 +1,12 @@
 {
+  "env": {
+    "DISABLE_AUTOUPDATER": "1",
+    "DISABLE_TELEMETRY": "1"
+  },
+  "attribution": {
+    "commit": "",
+    "pr": ""
+  },
   "permissions": {
     "deny": [
       "EnterPlanMode",
@@ -6,15 +14,26 @@
     ],
     "defaultMode": "bypassPermissions"
   },
-  "attribution": {
-    "commit": "",
-    "pr": ""
-  },
-  "model": "opus[1m]",
+  "model": "opus",
   "disableClaudeAiConnectors": true,
   "disableBundledSkills": true,
-  "disableRemoteControl": true,
-  "disableWorkflows": true,
+  "hooks": {
+    "Stop": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 ~/.claude/hooks/speak-summary.py",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  },
+  "disableRemoteControl": false,
+  "disableArtifact": true,
+  "enableWorkflows": false,
   "statusLine": {
     "type": "command",
     "command": "~/.claude/statusline.sh"
@@ -24,13 +43,14 @@
     "qmd@qmd": true,
     "learn@m-claude-plugins": true,
     "prompt-optimize@m-claude-plugins": true,
-    "init@m-claude-plugins": true,
-    "update@m-claude-plugins": true,
     "brainstorm@m-claude-plugins": true,
     "lead-research@m-claude-plugins": true,
     "worktree-flow@m-claude-plugins": true,
     "mcp-installer@m-claude-plugins": true,
-    "plugin-preflight@m-claude-plugins": true
+    "zen-browser@m-claude-plugins": true,
+    "docs-init@m-claude-plugins": true,
+    "docs-update@m-claude-plugins": true,
+    "google-cloud-developer@google-plugins": true
   },
   "extraKnownMarketplaces": {
     "claude-plugins-official": {
@@ -56,6 +76,12 @@
         "source": "github",
         "repo": "mishachepi/m-claude"
       }
+    },
+    "google-plugins": {
+      "source": {
+        "source": "github",
+        "repo": "google/skills"
+      }
     }
   },
   "outputStyle": "Assistant General",
@@ -70,10 +96,5 @@
   "editorMode": "vim",
   "verbose": true,
   "preferredNotifChannel": "auto",
-  "autoCompactEnabled": true,
-  "disableArtifact": true,
-  "env": {
-    "DISABLE_AUTOUPDATER": "1",
-    "DISABLE_TELEMETRY": "1"
-  }
+  "autoCompactEnabled": true
 }
