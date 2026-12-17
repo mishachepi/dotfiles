@@ -36,7 +36,7 @@
 - pi
 - Antigravity (`agy`)
 - [junior](https://github.com/mishachepi/junior)
-- [zenctl](https://github.com/mishachepi/zen-cli) — Zen browser CLI (`zen-browser` plugin)
+- [zenctl](https://github.com/mishachepi/zen-cli) — Zen browser CLI + `zen-browser` skill
 
 ## Install
 ```bash

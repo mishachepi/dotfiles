@@ -47,7 +47,6 @@
     "lead-research@m-claude-plugins": true,
     "worktree-flow@m-claude-plugins": true,
     "mcp-installer@m-claude-plugins": true,
-    "zen-browser@m-claude-plugins": true,
     "docs-init@m-claude-plugins": true,
     "docs-update@m-claude-plugins": true,
     "google-cloud-developer@google-plugins": true
