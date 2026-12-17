@@ -11,7 +11,6 @@ claude plugin marketplace add google/skills
 
 claude plugin install obsidian@obsidian-skills
 claude plugin install playwright@claude-plugins-official
-claude plugin install zen-browser@m-claude-plugins
 claude plugin install google-cloud-developer@google-plugins
 # + other m-claude plugins, see https://github.com/mishachepi/m-claude#plugins
 ```

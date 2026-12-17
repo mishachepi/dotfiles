@@ -16,6 +16,7 @@ npm install -g @earendil-works/pi-coding-agent
 bun install -g @tobilu/qmd
 uv tool install "junior @ git+https://github.com/mishachepi/junior.git"
 uv tool install git+https://github.com/mishachepi/zen-cli
+npx skills add mishachepi/zen-cli -g     # zen-browser skill
 bash ~/dotfiles/agents/link.sh
 ```
 
