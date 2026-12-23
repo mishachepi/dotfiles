@@ -24,3 +24,6 @@ __pycache__/
 
 # junior run records
 .junior/output/
+
+# Machine-local overrides (e.g. dotfiles/gitconfig.local)
+*.local
