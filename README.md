@@ -1,7 +1,6 @@
 # dotfiles
 ## Common
-Minimalism, Universatility, Understandability, Secutiry -> It is what I want to have -> "want" not mean "have"
-
+Minimalism, Universatility, Understandability, Secutiry -> It is what I want to have -> "Want" doesn't mean "have."
 - nvim config
 - nvim plugins (sometimes need to check and update it)
 - scripts/ folder with useful scripts

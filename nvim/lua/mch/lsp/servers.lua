@@ -14,6 +14,7 @@ M.list = {
 	"lemminx",
 	"eslint",
 	"ts_ls",
+	"marksman",
 }
 
 return M
